@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+  <title>
+   Volunteer Dashboard | FairChance
+  </title>
+  <!-- Bootstrap 5 CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="UI.css?v=4" rel="stylesheet"/>
+ </head>
+ <body data-dashboard-page="volunteerdashboard.html" data-page="volunteerdashboard" data-protected="1">
+  <!-- FairChance Volunteer Dashboard Page -->
+  <!-- 1. Application Dashboard Layout -->
+  <div class="app-shell">
+   <!-- 2. Sidebar Navigation -->
+   <aside class="sidebar">
+    <a class="brand" href="volunteerdashboard.html">
+     <span class="brand-mark">
+      F
+     </span>
+     <span>
+      Fair
+      <span class="brand-accent">
+       Chance
+      </span>
+     </span>
+    </a>
+    <div class="nav-group">
+     <div class="nav-title">
+      MAIN
+     </div>
+     <a class="side-link active" data-nav="" href="volunteerdashboard.html">
+      <span class="side-icon">
+       ⌂
+      </span>
+      <span>
+       Dashboard
+      </span>
+     </a>
+     <a class="side-link" data-nav="" data-volunteer-only="" href="requests.html">
+      <span class="side-icon">
+       🙋
+      </span>
+      <span>
+       Help Requests
+      </span>
+     </a>
+     <a class="side-link" data-nav="" href="scholarship.html">
+      <span class="side-icon">
+       🎓
+      </span>
+      <span>
+       Scholarships
+      </span>
+     </a>
+     <a class="side-link" data-nav="" href="opportunities.html">
+      <span class="side-icon">
+       ✦
+      </span>
+      <span>
+       Opportunities
+      </span>
+     </a>
+     <a class="side-link" data-nav="" href="profile.html">
+      <span class="side-icon">
+       ●
+      </span>
+      <span>
+       My Profile
+      </span>
+     </a>
+    </div>
+    <div class="nav-group">
+     <div class="nav-title">
+      ACCOUNT
+     </div>
+     <a class="side-link" data-nav="" href="settings.html">
+      <span class="side-icon">
+       ⚙
+      </span>
+      <span>
+       Settings
+      </span>
+     </a>
+    </div>
+    <div class="sidebar-bottom">
+     <a class="side-link logout" data-logout="" href="#">
+      <span class="side-icon">
+       &rarrhk;
+      </span>
+      <span>
+       Log Out
+      </span>
+     </a>
+    </div>
+   </aside>
+   <!-- 3. Main Application Area -->
+   <section class="main">
+    <!-- UI: Top navigation bar (the bell shows pending help requests) -->
+    <header class="topbar">
+     <div class="search">
+      <span>
+       &telrec;
+      </span>
+      <input data-global-search="" placeholder="Search"/>
+     </div>
+     <div class="top-actions">
+      <button class="icon-btn" data-demo-action="Notifications will be connected later.">
+       ♧
+      </button>
+      <div class="avatar" data-user-name="">
+       Y
+      </div>
+     </div>
+    </header>
+    <!-- UI: Main page content -->
+    <main class="content">
+     <h1 class="page-title">
+      Volunteer Dashboard
+     </h1>
+     <p class="muted">
+      Thank you for helping persons with disabilities on campus. Set your status so PWD help requests can reach you.
+     </p>
+     <!-- UI: Ready / Not ready status -->
+     <div class="status-card">
+      <div class="status-info">
+       <span class="status-pill" data-ready-pill="">
+        Not ready
+       </span>
+       <div>
+        <strong>
+         Your availability
+        </strong>
+        <small data-ready-text="">
+         You will not receive new requests until you switch to Ready.
+        </small>
+       </div>
+      </div>
+      <label class="switch" for="readyToggle">
+       <input aria-label="Ready to help" data-ready-toggle="" id="readyToggle" type="checkbox"/>
+       <i>
+       </i>
+      </label>
+     </div>
+     <div class="stat-grid">
+      <div class="stat-card">
+       <span>
+        Incoming requests
+       </span>
+       <strong data-stat="incoming">
+        0
+       </strong>
+      </div>
+      <div class="stat-card">
+       <span>
+        In progress
+       </span>
+       <strong data-stat="active">
+        0
+       </strong>
+      </div>
+      <div class="stat-card">
+       <span>
+        Completed
+       </span>
+       <strong data-stat="completed">
+        0
+       </strong>
+      </div>
+     </div>
+     <div class="dashboard-cards mt18">
+      <a class="feature-card" data-search-item="" href="requests.html">
+       <div class="ficon">
+        🙋
+       </div>
+       <h3>
+        Help Requests
+       </h3>
+       <p>
+        See requests from PWD accounts, then accept or decline them.
+       </p>
+      </a>
+      <a class="feature-card" data-search-item="" href="opportunities.html">
+       <div class="ficon">
+        ✦
+       </div>
+       <h3>
+        Opportunities
+       </h3>
+       <p>
+        Find training and programs for volunteers and persons with disabilities.
+       </p>
+      </a>
+      <a class="feature-card" data-search-item="" href="profile.html">
+       <div class="ficon">
+        ●
+       </div>
+       <h3>
+        My Profile
+       </h3>
+       <p>
+        Update your information and complete your profile.
+       </p>
+      </a>
+     </div>
+     <div class="dashboard-grid mt18">
+      <!-- UI: Main information / activity panel -->
+      <section class="profile-card">
+       <div class="profile-head">
+        <div class="profile-photo" data-user-photo="">
+        </div>
+        <div>
+         <h2 data-user-name="">
+          Your Name
+         </h2>
+         <p>
+          <span data-user-email="">
+           Not set
+          </span>
+          <br/>
+          <span data-user-school="">
+           Not set
+          </span>
+         </p>
+        </div>
+       </div>
+       <div class="section-box">
+        <div class="section-title">
+         <h3>
+          Quick Profile
+         </h3>
+         <a class="mini-btn" href="profile.html">
+          Edit Profile
+         </a>
+        </div>
+        <div class="info-grid">
+         <div class="info-item">
+          <span>
+           Full Name
+          </span>
+          <strong data-user-name="">
+           Your Name
+          </strong>
+         </div>
+         <div class="info-item">
+          <span>
+           Student ID
+          </span>
+          <strong data-user-studentid="">
+           Not set
+          </strong>
+         </div>
+         <div class="info-item">
+          <span>
+           Address
+          </span>
+          <strong data-user-address="">
+           Not set
+          </strong>
+         </div>
+         <div class="info-item">
+          <span>
+           Account Type
+          </span>
+          <strong>
+           Volunteer
+          </strong>
+         </div>
+         <div class="info-item">
+          <span>
+           Verification
+          </span>
+          <strong>
+           Photo &amp; ID submitted
+          </strong>
+         </div>
+        </div>
+       </div>
+      </section>
+      <aside class="progress-card side-card">
+       <h3>
+        Complete your profile
+       </h3>
+       <div class="progress-ring">
+        <b>
+         40%
+        </b>
+       </div>
+       <div class="check-list">
+        <div class="check done">
+         <span class="mark">
+          &checkmark;
+         </span>
+         Setup account
+         <span class="pct">
+          10%
+         </span>
+        </div>
+        <div class="check done">
+         <span class="mark">
+          &checkmark;
+         </span>
+         Basic information
+         <span class="pct">
+          10%
+         </span>
+        </div>
+        <div class="check">
+         <span class="mark">
+          &times;
+         </span>
+         Location
+         <span class="pct">
+          +10%
+         </span>
+        </div>
+        <div class="check">
+         <span class="mark">
+          &times;
+         </span>
+         Biography
+         <span class="pct">
+          +15%
+         </span>
+        </div>
+       </div>
+      </aside>
+     </div>
+    </main>
+   </section>
+  </div>
+  <!-- Bootstrap 5 JavaScript Bundle CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <!-- 4. FairChance JavaScript -->
+  <script src="script.js?v=4">
+  </script>
+ </body>
+</html>

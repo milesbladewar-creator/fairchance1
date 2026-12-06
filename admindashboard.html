@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- =========================================================
+         PAGE META INFORMATION
+         ========================================================= -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | FairChance</title>
+
+    <!-- =========================================================
+         BOOTSTRAP 5 CDN
+         ========================================================= -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- =========================================================
+         FAIRCHANCE SHARED CSS
+         ========================================================= -->
+    <link rel="stylesheet" href="UI.css">
+</head>
+
+<body data-admin-protected="1" data-page="admin-dashboard">
+
+    <!-- =========================================================
+         1. ADMIN APPLICATION SHELL
+         Main container for the sidebar and dashboard content.
+         ========================================================= -->
+    <div class="app-shell admin-dashboard-shell">
+
+        <!-- =====================================================
+             2. ADMIN SIDEBAR
+             Navigation for the admin area.
+             ===================================================== -->
+        <aside class="sidebar">
+
+            <!-- FairChance brand -->
+            <a class="brand" href="admindashboard.html">
+                <span class="brand-mark">F</span>
+                <span>
+                    Fair<span class="brand-accent">Chance</span>
+                </span>
+            </a>
+
+            <!-- Main navigation -->
+            <div class="nav-group">
+                <div class="nav-title">ADMIN</div>
+
+                <a
+                    class="side-link active"
+                    data-nav
+                    href="admindashboard.html"
+                >
+                    <span class="side-icon">▦</span>
+                    <span>Admin Dashboard</span>
+                </a>
+
+                <a
+                    class="side-link"
+                    data-nav
+                    href="admin panel.html"
+                >
+                    <span class="side-icon">▤</span>
+                    <span>Admin Panel</span>
+                </a>
+            </div>
+
+            <!-- Management navigation -->
+            <div class="nav-group">
+                <div class="nav-title">MANAGEMENT</div>
+
+                <a
+                    class="side-link"
+                    href="#tickets"
+                    data-scroll-target="tickets"
+                >
+                    <span class="side-icon">▣</span>
+                    <span>Records</span>
+                </a>
+
+                <a
+                    class="side-link"
+                    href="#settings"
+                    data-scroll-target="settings"
+                >
+                    <span class="side-icon">⚙</span>
+                    <span>Settings</span>
+                </a>
+            </div>
+
+            <!-- Logout -->
+            <div class="sidebar-bottom">
+                <a class="side-link logout" href="#" data-logout>
+                    <span class="side-icon">↪</span>
+                    <span>Log Out</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- =====================================================
+             3. MAIN ADMIN CONTENT
+             Contains the topbar and dashboard.
+             ===================================================== -->
+        <section class="main">
+
+            <!-- =================================================
+                 3.1 TOPBAR
+                 Search, notifications, and admin account area.
+                 ================================================= -->
+            <header class="topbar admin-topbar">
+
+                <div class="search admin-search">
+                    <span>⌕</span>
+                    <input
+                        type="search"
+                        placeholder="Search dashboard..."
+                        aria-label="Search admin dashboard"
+                        data-global-search
+                    >
+                </div>
+
+                <div class="top-actions">
+                    <button
+                        class="icon-btn"
+                        type="button"
+                        aria-label="Notifications"
+                        data-demo-action="Notifications will be connected when the database is added."
+                    >
+                        ♧
+                    </button>
+
+                    <button
+                        class="admin-avatar-button"
+                        type="button"
+                        aria-label="Admin account"
+                        data-demo-action="Admin account settings will be connected to the database later."
+                    >
+                        A
+                    </button>
+                </div>
+            </header>
+
+            <!-- =================================================
+                 4. DASHBOARD CONTENT
+                 ================================================= -->
+            <main class="content admin-dashboard-content">
+
+                <!-- Page heading -->
+                <div class="page-row admin-page-heading">
+                    <div>
+                        <div class="admin-breadcrumb">
+                            Admin Panel <span>›</span> Dashboard
+                        </div>
+
+                        <h1 class="page-title">Admin Dashboard</h1>
+
+                        <p class="muted">
+                            Overview of the FairChance system. No database records are loaded yet.
+                        </p>
+                    </div>
+
+                    <span class="tag">Database Pending</span>
+                </div>
+
+                <!-- =================================================
+                     5. SUMMARY CARDS
+                     Values remain zero until the database is connected.
+                     ================================================= -->
+                <section class="admin-summary-grid" aria-label="Dashboard summary">
+
+                    <article class="admin-stat-card">
+                        <div class="admin-stat-icon purple-icon">▦</div>
+                        <div>
+                            <span class="admin-stat-label">Total Records</span>
+                            <strong>0</strong>
+                            <small>Database not connected</small>
+                        </div>
+                    </article>
+
+                    <article class="admin-stat-card">
+                        <div class="admin-stat-icon orange-icon">◷</div>
+                        <div>
+                            <span class="admin-stat-label">Pending Records</span>
+                            <strong>0</strong>
+                            <small>Waiting for database data</small>
+                        </div>
+                    </article>
+
+                    <article class="admin-stat-card">
+                        <div class="admin-stat-icon purple-icon">✓</div>
+                        <div>
+                            <span class="admin-stat-label">Completed</span>
+                            <strong>0</strong>
+                            <small>No records available</small>
+                        </div>
+                    </article>
+
+                    <article class="admin-stat-card">
+                        <div class="admin-stat-icon orange-icon">⌫</div>
+                        <div>
+                            <span class="admin-stat-label">Archived</span>
+                            <strong>0</strong>
+                            <small>No records available</small>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- =================================================
+                     6. RECORDS SECTION
+                     Empty until PHP/MySQL is connected.
+                     ================================================= -->
+                <section
+                    id="tickets"
+                    class="admin-record-card"
+                    data-search-item
+                >
+                    <div class="admin-section-header">
+                        <div>
+                            <h2>Records</h2>
+                            <p>System records will appear here after database integration.</p>
+                        </div>
+
+                        <div class="admin-record-actions">
+                            <select
+                                id="recordStatus"
+                                class="admin-select"
+                                aria-label="Filter records by status"
+                            >
+                                <option value="all">All Status</option>
+                                <option value="pending">Pending</option>
+                                <option value="completed">Completed</option>
+                                <option value="archived">Archived</option>
+                            </select>
+
+                            <button
+                                class="btn"
+                                type="button"
+                                id="refreshRecords"
+                            >
+                                Refresh
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Empty database state -->
+                    <div class="admin-empty-state" id="recordEmptyState">
+                        <div class="admin-empty-icon">▦</div>
+                        <h3>No records yet</h3>
+                        <p>
+                            This dashboard intentionally contains no sample users or records.
+                            Connect PHP and MySQL later to load real data here.
+                        </p>
+                    </div>
+
+                    <!-- Future table container. It starts empty on purpose. -->
+                    <div
+                        class="table-responsive d-none"
+                        id="recordTableContainer"
+                    >
+                        <table class="table admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Record</th>
+                                    <th>Category</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recordTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- =================================================
+                     7. ADMIN QUICK ACTIONS
+                     ================================================= -->
+                <section class="admin-quick-grid" id="settings">
+
+                    <article class="admin-quick-card">
+                        <span class="quick-icon">▤</span>
+                        <div>
+                            <h3>Admin Panel</h3>
+                            <p>Open the FairChance administration panel.</p>
+                        </div>
+                        <a class="mini-btn" href="admin panel.html">
+                            Open
+                        </a>
+                    </article>
+
+                    <article class="admin-quick-card">
+                        <span class="quick-icon">⚙</span>
+                        <div>
+                            <h3>System Settings</h3>
+                            <p>Settings will become database-backed later.</p>
+                        </div>
+                        <button
+                            class="mini-btn"
+                            type="button"
+                            data-demo-action="System settings are ready for backend integration."
+                        >
+                            View
+                        </button>
+                    </article>
+                </section>
+
+                <!-- =================================================
+                     8. DATABASE STATUS
+                     ================================================= -->
+                <section class="admin-database-status">
+                    <div>
+                        <span class="status-dot"></span>
+                        <strong>Database status</strong>
+                    </div>
+                    <span>Not connected — frontend mode</span>
+                </section>
+            </main>
+        </section>
+    </div>
+
+    <!-- =========================================================
+         BOOTSTRAP 5 JAVASCRIPT CDN
+         ========================================================= -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    ></script>
+
+    <!-- =========================================================
+         FAIRCHANCE SHARED JAVASCRIPT
+         ========================================================= -->
+    <script src="script.js"></script>
+</body>
+
+</html>

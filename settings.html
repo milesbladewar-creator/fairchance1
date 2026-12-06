@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+  <title>
+   Settings | FairChance
+  </title>
+  <!-- Bootstrap 5 CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="UI.css?v=4" rel="stylesheet"/>
+ </head>
+ <body data-any-protected="1" data-page="settings">
+  <!-- FairChance Settings Page -->
+  <!-- Works for both signed-in users and signed-in admins. -->
+  <!-- Every control here is handled by FCTheme in script.js and saved in this browser. -->
+  <!-- UI SECTION LABELS -->
+  <!-- 1. Application Dashboard Layout -->
+  <div class="app-shell">
+   <!-- 2. Sidebar Navigation -->
+   <aside class="sidebar">
+    <a class="brand" href="volunteerdashboard.html">
+     <span class="brand-mark">
+      F
+     </span>
+     <span>
+      Fair
+      <span class="brand-accent">
+       Chance
+      </span>
+     </span>
+    </a>
+    <div class="nav-group">
+     <div class="nav-title">
+      MAIN
+     </div>
+     <!-- Links for signed-in users -->
+     <a class="side-link" data-nav="" data-user-only="" href="volunteerdashboard.html">
+      <span class="side-icon">
+       ⌂
+      </span>
+      <span>
+       Dashboard
+      </span>
+     </a>
+     <a class="side-link hidden" data-nav="" data-volunteer-only="" href="requests.html">
+      <span class="side-icon">
+       🙋
+      </span>
+      <span>
+       Help Requests
+      </span>
+     </a>
+     <a class="side-link" data-nav="" data-user-only="" href="scholarship.html">
+      <span class="side-icon">
+       🎓
+      </span>
+      <span>
+       Scholarships
+      </span>
+     </a>
+     <a class="side-link hidden" data-nav="" data-pwd-only="" href="assistance.html">
+      <span class="side-icon">
+       🤝
+      </span>
+      <span>
+       Assistance
+      </span>
+     </a>
+     <a class="side-link" data-nav="" data-user-only="" href="opportunities.html">
+      <span class="side-icon">
+       ✦
+      </span>
+      <span>
+       Opportunities
+      </span>
+     </a>
+     <a class="side-link" data-nav="" data-user-only="" href="profile.html">
+      <span class="side-icon">
+       ●
+      </span>
+      <span>
+       My Profile
+      </span>
+     </a>
+     <!-- Links for signed-in admins (hidden for normal users) -->
+     <a class="side-link hidden" data-admin-only="" data-nav="" href="admindashboard.html">
+      <span class="side-icon">
+       ▦
+      </span>
+      <span>
+       Admin Dashboard
+      </span>
+     </a>
+     <a class="side-link hidden" data-admin-only="" data-nav="" href="admin panel.html">
+      <span class="side-icon">
+       ▤
+      </span>
+      <span>
+       Admin Panel
+      </span>
+     </a>
+    </div>
+    <div class="nav-group">
+     <div class="nav-title">
+      ACCOUNT
+     </div>
+     <a class="side-link" data-nav="" href="settings.html">
+      <span class="side-icon">
+       ⚙
+      </span>
+      <span>
+       Settings
+      </span>
+     </a>
+    </div>
+    <div class="sidebar-bottom">
+     <a class="side-link logout" data-logout="" href="#">
+      <span class="side-icon">
+       &rarrhk;
+      </span>
+      <span>
+       Log Out
+      </span>
+     </a>
+    </div>
+   </aside>
+   <!-- 3. Main Application Area -->
+   <section class="main">
+    <!-- UI: Top navigation bar -->
+    <header class="topbar">
+     <div class="search">
+      <span>
+       &telrec;
+      </span>
+      <input data-global-search="" placeholder="Search settings"/>
+     </div>
+     <div class="top-actions">
+      <button class="icon-btn" data-demo-action="Notifications will be connected later.">
+       ♧
+      </button>
+      <div class="avatar" data-user-initials="">
+       Y
+      </div>
+     </div>
+    </header>
+    <!-- UI: Main page content -->
+    <main class="content">
+     <h1 class="page-title">
+      Settings
+     </h1>
+     <p class="muted">
+      Change the colors and look of FairChance. Changes apply instantly and are saved in this browser.
+     </p>
+     <div class="settings-grid">
+      <div class="settings-stack">
+       <!-- ================= COLOR THEME ================= -->
+       <section class="profile-card settings-card" data-search-item="">
+        <h3>
+         Color theme
+        </h3>
+        <p class="hint">
+         Pick a ready-made color pair, or choose your own colors below.
+        </p>
+        <div class="preset-grid" id="presetGrid">
+        </div>
+        <div class="color-row">
+         <div class="color-field">
+          <label for="colorPrimary">
+           Primary color
+           <small id="colorPrimaryText">
+            #8b5cf6
+           </small>
+          </label>
+          <input id="colorPrimary" type="color" value="#8b5cf6"/>
+         </div>
+         <div class="color-field">
+          <label for="colorSecondary">
+           Secondary color
+           <small id="colorSecondaryText">
+            #f97316
+           </small>
+          </label>
+          <input id="colorSecondary" type="color" value="#f97316"/>
+         </div>
+        </div>
+       </section>
+       <!-- ================= APPEARANCE ================= -->
+       <section class="profile-card settings-card" data-search-item="">
+        <h3>
+         Appearance
+        </h3>
+        <p class="hint">
+         Choose the overall brightness of the website.
+        </p>
+        <div class="option-group">
+         <span class="option-label">
+          Mode
+         </span>
+         <div class="seg" data-setting="mode">
+          <button data-value="dark" type="button">
+           Dark
+          </button>
+          <button data-value="black" type="button">
+           Black
+          </button>
+          <button data-value="light" type="button">
+           Light
+          </button>
+          <button data-value="auto" type="button">
+           Auto (device)
+          </button>
+         </div>
+        </div>
+       </section>
+       <!-- ================= INTERFACE ================= -->
+       <section class="profile-card settings-card" data-search-item="">
+        <h3>
+         Interface
+        </h3>
+        <p class="hint">
+         Adjust the shape, spacing, and layout of the interface.
+        </p>
+        <div class="option-group">
+         <span class="option-label">
+          Corner style
+         </span>
+         <div class="seg" data-setting="radius">
+          <button data-value="sharp" type="button">
+           Sharp
+          </button>
+          <button data-value="default" type="button">
+           Default
+          </button>
+          <button data-value="soft" type="button">
+           Soft
+          </button>
+         </div>
+        </div>
+        <div class="option-group">
+         <span class="option-label">
+          Spacing
+         </span>
+         <div class="seg" data-setting="density">
+          <button data-value="comfortable" type="button">
+           Comfortable
+          </button>
+          <button data-value="compact" type="button">
+           Compact
+          </button>
+         </div>
+        </div>
+        <div class="option-group">
+         <span class="option-label">
+          Font style
+         </span>
+         <div class="seg" data-setting="font">
+          <button data-value="default" type="button">
+           Default
+          </button>
+          <button data-value="system" type="button">
+           System
+          </button>
+          <button data-value="rounded" type="button">
+           Rounded
+          </button>
+          <button data-value="serif" type="button">
+           Serif
+          </button>
+          <button data-value="mono" type="button">
+           Mono
+          </button>
+         </div>
+        </div>
+        <div class="option-group">
+         <span class="option-label">
+          Sidebar
+         </span>
+         <div class="seg" data-setting="sidebar">
+          <button data-value="full" type="button">
+           Full
+          </button>
+          <button data-value="compact" type="button">
+           Icons only
+          </button>
+         </div>
+        </div>
+        <div class="switch-row">
+         <div>
+          <strong>
+           Animations
+          </strong>
+          <span>
+           Turn off to remove all movement and transitions.
+          </span>
+         </div>
+         <label class="switch" for="motionToggle">
+          <input checked="" id="motionToggle" type="checkbox"/>
+          <i>
+          </i>
+         </label>
+        </div>
+       </section>
+      </div>
+      <!-- ================= LIVE PREVIEW ================= -->
+      <aside class="profile-card settings-card preview-card">
+       <h3>
+        Live preview
+       </h3>
+       <p class="hint">
+        See how your choices look on common elements.
+       </p>
+       <div class="preview-box">
+        <div class="preview-row">
+         <span class="tag">
+          Open
+         </span>
+         <span class="tag">
+          Scholarship
+         </span>
+        </div>
+        <div class="preview-mini">
+         <strong>
+          Inclusive Education Grant
+         </strong>
+         <span>
+          Support for learners who need extra assistance.
+         </span>
+        </div>
+        <div class="preview-bar">
+         <i>
+         </i>
+        </div>
+        <button class="btn full" type="button">
+         Primary button
+        </button>
+        <button class="btn secondary full" type="button">
+         Secondary button
+        </button>
+       </div>
+       <div class="settings-actions">
+        <button class="btn ghost" id="resetTheme" type="button">
+         Reset to default
+        </button>
+       </div>
+       <p class="settings-saved">
+        Your choices are saved automatically and used on every FairChance page in this browser.
+       </p>
+      </aside>
+     </div>
+    </main>
+   </section>
+  </div>
+  <!-- Bootstrap 5 JavaScript Bundle CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <!-- 4. FairChance JavaScript (theme engine + settings controls) -->
+  <script src="script.js?v=4">
+  </script>
+ </body>
+</html>

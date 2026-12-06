@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+  <title>
+   Help Requests | FairChance
+  </title>
+  <!-- Bootstrap 5 CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="UI.css?v=4" rel="stylesheet"/>
+ </head>
+ <body data-page="requests" data-protected="1" data-volunteer-page="1">
+  <!-- FairChance Help Requests Page (Volunteer accounts only) -->
+  <!-- 1. Application Dashboard Layout -->
+  <div class="app-shell">
+   <!-- 2. Sidebar Navigation -->
+   <aside class="sidebar">
+    <a class="brand" href="volunteerdashboard.html">
+     <span class="brand-mark">
+      F
+     </span>
+     <span>
+      Fair
+      <span class="brand-accent">
+       Chance
+      </span>
+     </span>
+    </a>
+    <div class="nav-group">
+     <div class="nav-title">
+      MAIN
+     </div>
+     <a class="side-link active" data-nav="" href="volunteerdashboard.html">
+      <span class="side-icon">
+       ⌂
+      </span>
+      <span>
+       Dashboard
+      </span>
+     </a>
+     <a class="side-link" data-nav="" data-volunteer-only="" href="requests.html">
+      <span class="side-icon">
+       🙋
+      </span>
+      <span>
+       Help Requests
+      </span>
+     </a>
+     <a class="side-link" data-nav="" href="scholarship.html">
+      <span class="side-icon">
+       🎓
+      </span>
+      <span>
+       Scholarships
+      </span>
+     </a>
+     <a class="side-link" data-nav="" href="opportunities.html">
+      <span class="side-icon">
+       ✦
+      </span>
+      <span>
+       Opportunities
+      </span>
+     </a>
+     <a class="side-link" data-nav="" href="profile.html">
+      <span class="side-icon">
+       ●
+      </span>
+      <span>
+       My Profile
+      </span>
+     </a>
+    </div>
+    <div class="nav-group">
+     <div class="nav-title">
+      ACCOUNT
+     </div>
+     <a class="side-link" data-nav="" href="settings.html">
+      <span class="side-icon">
+       ⚙
+      </span>
+      <span>
+       Settings
+      </span>
+     </a>
+    </div>
+    <div class="sidebar-bottom">
+     <a class="side-link logout" data-logout="" href="#">
+      <span class="side-icon">
+       &rarrhk;
+      </span>
+      <span>
+       Log Out
+      </span>
+     </a>
+    </div>
+   </aside>
+   <!-- 3. Main Application Area -->
+   <section class="main">
+    <!-- UI: Top navigation bar (the bell shows pending help requests) -->
+    <header class="topbar">
+     <div class="search">
+      <span>
+       &telrec;
+      </span>
+      <input data-global-search="" placeholder="Search requests"/>
+     </div>
+     <div class="top-actions">
+      <button class="icon-btn" data-demo-action="Notifications will be connected later.">
+       ♧
+      </button>
+      <div class="avatar" data-user-name="">
+       Y
+      </div>
+     </div>
+    </header>
+    <!-- UI: Main page content -->
+    <main class="content">
+     <h1 class="page-title">
+      Help Requests
+     </h1>
+     <p class="muted">
+      Requests sent by PWD accounts appear here while you are Ready. Accept a request you can help with, or decline it. The first volunteer to accept gets the request.
+     </p>
+     <!-- UI: Ready / Not ready status -->
+     <div class="status-card">
+      <div class="status-info">
+       <span class="status-pill" data-ready-pill="">
+        Not ready
+       </span>
+       <div>
+        <strong>
+         Your availability
+        </strong>
+        <small data-ready-text="">
+         You will not receive new requests until you switch to Ready.
+        </small>
+       </div>
+      </div>
+      <label class="switch" for="readyToggle">
+       <input aria-label="Ready to help" data-ready-toggle="" id="readyToggle" type="checkbox"/>
+       <i>
+       </i>
+      </label>
+     </div>
+     <div class="notice hidden" id="notReadyNotice">
+      You are set to <b>Not ready</b>, so new requests are hidden. Switch to <b>Ready</b> above when you can help.
+     </div>
+     <div class="tabs">
+      <button class="active" data-tab-btn="incoming" type="button">
+       Incoming
+       <b data-count="incoming">
+        0
+       </b>
+      </button>
+      <button data-tab-btn="accepted" type="button">
+       My accepted
+       <b data-count="accepted">
+        0
+       </b>
+      </button>
+      <button data-tab-btn="history" type="button">
+       History
+       <b data-count="history">
+        0
+       </b>
+      </button>
+     </div>
+     <div data-tab-panel="incoming">
+      <div class="req-list" id="incomingList">
+      </div>
+     </div>
+     <div class="hidden" data-tab-panel="accepted">
+      <div class="req-list" id="acceptedList">
+      </div>
+     </div>
+     <div class="hidden" data-tab-panel="history">
+      <div class="req-list" id="historyList">
+      </div>
+     </div>
+    </main>
+   </section>
+  </div>
+  <!-- Bootstrap 5 JavaScript Bundle CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <!-- 4. FairChance JavaScript -->
+  <script src="script.js?v=4">
+  </script>
+ </body>
+</html>

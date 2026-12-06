@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+  <title>
+   Volunteer Registration | FairChance
+  </title>
+  <!-- Bootstrap 5 CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="UI.css?v=4" rel="stylesheet"/>
+ </head>
+ <body>
+  <!-- FairChance Volunteer Registration Page (step by step) -->
+  <!-- 1. Page Navigation -->
+  <header class="navbar">
+   <a class="logo" href="UI.html">
+    Fair
+    <span>
+     Chance
+    </span>
+   </a>
+   <a class="nav-login" href="create.html">
+    Back
+   </a>
+  </header>
+  <!-- 2. Main Page Content -->
+  <main class="auth-container">
+   <div class="auth-box wide">
+    <p class="eyebrow" data-hide-on-success="">
+     VOLUNTEER REGISTRATION
+    </p>
+    <h1 data-hide-on-success="">
+     Become a volunteer
+    </h1>
+    <p class="auth-description" data-hide-on-success="">
+     Volunteers help persons with disabilities (PWD) on campus. To keep everyone safe, registration has a few steps and includes a camera check of your face and your student ID. Your information stays in this browser until a real database is connected.
+    </p>
+    <!-- UI: Step by step registration form (checked by script.js before each step) -->
+    <form id="volunteerForm" novalidate="">
+     <ol class="wizard-steps">
+     </ol>
+     <section class="wizard-step" data-step-title="About you">
+      <h2 class="step-title">
+       About you
+      </h2>
+      <p class="step-desc">
+       Tell us who you are. Volunteers must be at least 16 years old.
+      </p>
+     <div class="form-row three">
+      <div>
+       <label for="f-first">
+        First Name
+       </label>
+       <input id="f-first" name="firstName" placeholder="First name" type="text" required="" autocomplete="given-name"/>
+      </div>
+      <div>
+       <label for="f-middle">
+        Middle Name
+       </label>
+       <input id="f-middle" name="middleName" placeholder="Middle name" type="text" required="" autocomplete="additional-name"/>
+      </div>
+      <div>
+       <label for="f-last">
+        Last Name
+       </label>
+       <input id="f-last" name="lastName" placeholder="Last name" type="text" required="" autocomplete="family-name"/>
+      </div>
+     </div>
+     <label class="check-row">
+      <input name="noMiddle" type="checkbox"/>
+      <span>
+       I have no middle name
+      </span>
+     </label>
+     <div class="form-row">
+      <div>
+       <label for="f-age">
+        Age
+       </label>
+       <input id="f-age" name="age" placeholder="Age" type="number" required="" min="16" max="100"/>
+      </div>
+     </div>
+     <div class="form-section">
+      Home address
+     </div>
+     <label for="f-street">
+      House No. / Street
+     </label>
+     <input autocomplete="street-address" id="f-street" name="street" placeholder="House number and street" required=""/>
+     <div class="form-row">
+      <div>
+       <label for="f-barangay">
+        Barangay
+       </label>
+       <input id="f-barangay" name="barangay" placeholder="Barangay" type="text" required=""/>
+      </div>
+      <div>
+       <label for="f-city">
+        City / Municipality
+       </label>
+       <input id="f-city" name="city" placeholder="City or municipality" type="text" required="" autocomplete="address-level2"/>
+      </div>
+     </div>
+     <div class="form-row">
+      <div>
+       <label for="f-province">
+        Province
+       </label>
+       <input id="f-province" name="province" placeholder="Province" type="text" required="" autocomplete="address-level1"/>
+      </div>
+      <div>
+       <label for="f-zip">
+        ZIP Code (optional)
+       </label>
+       <input id="f-zip" name="zip" placeholder="ZIP code" type="text" inputmode="numeric" autocomplete="postal-code"/>
+      </div>
+     </div>
+     </section>
+     <section class="wizard-step hidden" data-step-title="Face check">
+      <h2 class="step-title">
+       Face check
+      </h2>
+      <p class="step-desc">
+       Take two live photos of your face so we know you are a real person. Use good light and keep your whole face inside the dotted oval.
+      </p>
+      <div class="challenge">
+       Photo 2 instruction: please <b data-face-challenge="">smile</b>.
+      </div>
+      <div class="photo-grid">
+      <div class="photo-capture" data-facing="user" data-field="selfie" data-live-hint="Look straight at the camera, then press Take photo." data-max="480" data-photo-capture="">
+       <label>
+        Face photo 1: look straight at the camera
+       </label>
+       <div class="photo-stage">
+        <video autoplay="" class="mirror hidden" muted="" playsinline=""></video>
+        <img alt="Face photo 1: look straight at the camera preview" class="hidden"/>
+        <div class="face-guide">
+        </div>
+        <div class="photo-placeholder">
+         <b>
+          📷
+         </b>
+         Camera is off.<br/>Press “Open camera”.
+        </div>
+       </div>
+       <div class="photo-actions">
+        <button class="mini-btn" data-photo-start="" type="button">
+         Open camera
+        </button>
+        <button class="mini-btn hidden" data-photo-snap="" type="button">
+         Take photo
+        </button>
+        <button class="mini-btn hidden" data-photo-retake="" type="button">
+         Retake
+        </button>
+        <label class="mini-btn photo-upload hidden" style="margin:0">
+         Upload instead
+         <input accept="image/*" capture="user" type="file"/>
+        </label>
+       </div>
+       <p aria-live="polite" class="photo-note">
+       </p>
+       <input name="selfie" type="hidden"/>
+      </div>
+      <div class="photo-capture" data-facing="user" data-field="selfie2" data-live-hint="Follow the instruction above, then press Take photo." data-max="480" data-photo-capture="">
+       <label>
+        Face photo 2: follow the instruction above
+       </label>
+       <div class="photo-stage">
+        <video autoplay="" class="mirror hidden" muted="" playsinline=""></video>
+        <img alt="Face photo 2: follow the instruction above preview" class="hidden"/>
+        <div class="face-guide">
+        </div>
+        <div class="photo-placeholder">
+         <b>
+          📷
+         </b>
+         Camera is off.<br/>Press “Open camera”.
+        </div>
+       </div>
+       <div class="photo-actions">
+        <button class="mini-btn" data-photo-start="" type="button">
+         Open camera
+        </button>
+        <button class="mini-btn hidden" data-photo-snap="" type="button">
+         Take photo
+        </button>
+        <button class="mini-btn hidden" data-photo-retake="" type="button">
+         Retake
+        </button>
+        <label class="mini-btn photo-upload hidden" style="margin:0">
+         Upload instead
+         <input accept="image/*" capture="user" type="file"/>
+        </label>
+       </div>
+       <p aria-live="polite" class="photo-note">
+       </p>
+       <input name="selfie2" type="hidden"/>
+      </div>
+      </div>
+     </section>
+     <section class="wizard-step hidden" data-step-title="Student ID">
+      <h2 class="step-title">
+       Student ID
+      </h2>
+      <p class="step-desc">
+       Enter your student ID number and take a clear photo of the front of your student ID. All the text must be readable.
+      </p>
+      <div class="form-row">
+       <div>
+        <label for="f-studentId">
+         Student ID Number
+        </label>
+        <input id="f-studentId" name="studentId" placeholder="Student ID number" required=""/>
+       </div>
+       <div>
+        <label for="f-school">
+         School / Campus
+        </label>
+        <input id="f-school" name="school" placeholder="Your school or campus" required=""/>
+       </div>
+      </div>
+      <div class="photo-grid single">
+      <div class="photo-capture" data-facing="environment" data-field="idPhoto" data-live-hint="Hold your student ID flat inside the box, then press Take photo." data-max="720" data-photo-capture="">
+       <label>
+        Student ID photo (front)
+       </label>
+       <div class="photo-stage">
+        <video autoplay="" class="hidden" muted="" playsinline=""></video>
+        <img alt="Student ID photo (front) preview" class="hidden"/>
+        <div class="id-guide">
+        </div>
+        <div class="photo-placeholder">
+         <b>
+          📷
+         </b>
+         Camera is off.<br/>Press “Open camera”.
+        </div>
+       </div>
+       <div class="photo-actions">
+        <button class="mini-btn" data-photo-start="" type="button">
+         Open camera
+        </button>
+        <button class="mini-btn hidden" data-photo-snap="" type="button">
+         Take photo
+        </button>
+        <button class="mini-btn hidden" data-photo-retake="" type="button">
+         Retake
+        </button>
+        <label class="mini-btn photo-upload hidden" style="margin:0">
+         Upload instead
+         <input accept="image/*" capture="environment" type="file"/>
+        </label>
+       </div>
+       <p aria-live="polite" class="photo-note">
+       </p>
+       <input name="idPhoto" type="hidden"/>
+      </div>
+      </div>
+     </section>
+     <section class="wizard-step hidden" data-step-title="Ready to help">
+      <h2 class="step-title">
+       Are you ready to help?
+      </h2>
+      <p class="step-desc">
+       Only volunteers who are Ready receive requests from PWD accounts. You can change this any time on your dashboard.
+      </p>
+      <div class="radio-cards">
+       <label class="radio-card">
+        <input name="readyNow" required="" type="radio" value="yes"/>
+        <div>
+         <strong>
+          I am ready to help now
+         </strong>
+         <span>
+          Start as Ready and receive requests right away.
+         </span>
+        </div>
+       </label>
+       <label class="radio-card">
+        <input name="readyNow" type="radio" value="no"/>
+        <div>
+         <strong>
+          Not yet
+         </strong>
+         <span>
+          Start as Not ready and switch on later.
+         </span>
+        </div>
+       </label>
+      </div>
+      <label class="check-row">
+       <input name="confirmReady" required="" type="checkbox"/>
+       <span>
+        I confirm that I am willing and ready to volunteer and help persons with disabilities on campus, and I will treat every request with respect.
+       </span>
+      </label>
+      <label class="check-row">
+       <input name="confirmTrue" required="" type="checkbox"/>
+       <span>
+        I confirm that my information, my face photos, and my student ID photo are mine and true.
+       </span>
+      </label>
+     </section>
+     <section class="wizard-step hidden" data-step-title="Account">
+      <h2 class="step-title">
+       Your login
+      </h2>
+      <p class="step-desc">
+       You will use these to sign in later.
+      </p>
+      <label for="f-email">
+       Email Address
+      </label>
+      <input autocomplete="email" id="f-email" name="email" placeholder="you@example.com" required="" type="email"/>
+      <div class="form-row">
+       <div>
+        <label for="f-password">
+         Create Password
+        </label>
+        <input autocomplete="new-password" id="f-password" name="password" placeholder="Create a password" required="" type="password"/>
+       </div>
+       <div>
+        <label for="f-confirm">
+         Confirm Password
+        </label>
+        <input autocomplete="new-password" id="f-confirm" name="confirmPassword" placeholder="Type it again" required="" type="password"/>
+       </div>
+      </div>
+      <p class="pw-rules">
+       At least 8 characters, with at least one letter and one number.
+      </p>
+      <label class="check-row">
+       <input name="consent" required="" type="checkbox"/>
+       <span>
+        I agree that FairChance may keep my details, face photos, and ID photo to verify my identity and to connect me with the right help.
+       </span>
+      </label>
+     </section>
+     <section class="wizard-step hidden" data-review="" data-step-title="Review">
+      <h2 class="step-title">
+       Review and submit
+      </h2>
+      <p class="step-desc">
+       Check everything below. Use the numbered steps above to go back and fix anything.
+      </p>
+      <div data-review-box="">
+      </div>
+      <label class="check-row">
+       <input name="confirmReview" required="" type="checkbox"/>
+       <span>
+        I confirm that everything above is correct and the photos are mine.
+       </span>
+      </label>
+     </section>
+     <div class="wizard-error hidden" role="alert">
+     </div>
+     <div class="wizard-nav">
+      <button class="btn secondary hidden" data-wizard-back="" type="button">
+       Back
+      </button>
+      <button class="btn" data-wizard-next="" type="button">
+       Next
+      </button>
+      <button class="btn hidden" data-wizard-submit="" type="submit">
+       Create Volunteer Account
+      </button>
+     </div>
+    </form>
+    <div class="success-panel hidden" id="successPanel">
+     <div class="tick">
+      ✓
+     </div>
+     <h2>
+      Account created, <span data-success-name=""></span>!
+     </h2>
+     <p>
+      Your face photos and ID were submitted for verification. Taking you to your dashboard in <b data-success-count="">5</b> seconds.
+     </p>
+     <a class="btn" data-success-link="" href="#">
+      Continue to my dashboard
+     </a>
+    </div>
+    <p class="back-text" data-hide-on-success="">
+     Already have an account?
+     <a href="login.html">
+      Sign in
+     </a>
+    </p>
+   </div>
+  </main>
+  <!-- Bootstrap 5 JavaScript Bundle CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <!-- FairChance JavaScript -->
+  <script src="script.js?v=4">
+  </script>
+ </body>
+</html>

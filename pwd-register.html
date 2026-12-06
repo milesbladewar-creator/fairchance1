@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+  <title>
+   PWD Registration | FairChance
+  </title>
+  <!-- Bootstrap 5 CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="UI.css?v=4" rel="stylesheet"/>
+ </head>
+ <body>
+  <!-- FairChance PWD Registration Page (step by step) -->
+  <!-- 1. Page Navigation -->
+  <header class="navbar">
+   <a class="logo" href="UI.html">
+    Fair
+    <span>
+     Chance
+    </span>
+   </a>
+   <a class="nav-login" href="create.html">
+    Back
+   </a>
+  </header>
+  <!-- 2. Main Page Content -->
+  <main class="auth-container">
+   <div class="auth-box wide">
+    <p class="eyebrow" data-hide-on-success="">
+     PWD REGISTRATION
+    </p>
+    <h1 data-hide-on-success="">
+     Create your PWD account
+    </h1>
+    <p class="auth-description" data-hide-on-success="">
+     Create a PWD profile to ask campus volunteers for help and to find accessible opportunities. To keep everyone safe, registration has a few steps and includes a camera check of your face and your ID.
+    </p>
+    <p class="voice-note" data-hide-on-success="" role="note">
+     Blind or low vision? Press <b>F8</b>, or use the <b>Voice help</b> button at the bottom of the page, to hear every step read aloud. It also turns on by itself when you choose a visual disability.
+    </p>
+    <!-- UI: Step by step registration form (checked by script.js before each step) -->
+    <form id="pwdForm" novalidate="">
+     <ol class="wizard-steps">
+     </ol>
+     <section class="wizard-step" data-step-title="About you">
+      <h2 class="step-title">
+       About you
+      </h2>
+      <p class="step-desc">
+       Tell us who you are and where you live.
+      </p>
+     <div class="form-row three">
+      <div>
+       <label for="f-first">
+        First Name
+       </label>
+       <input id="f-first" name="firstName" placeholder="First name" type="text" required="" autocomplete="given-name"/>
+      </div>
+      <div>
+       <label for="f-middle">
+        Middle Name
+       </label>
+       <input id="f-middle" name="middleName" placeholder="Middle name" type="text" required="" autocomplete="additional-name"/>
+      </div>
+      <div>
+       <label for="f-last">
+        Last Name
+       </label>
+       <input id="f-last" name="lastName" placeholder="Last name" type="text" required="" autocomplete="family-name"/>
+      </div>
+     </div>
+     <label class="check-row">
+      <input name="noMiddle" type="checkbox"/>
+      <span>
+       I have no middle name
+      </span>
+     </label>
+     <div class="form-row">
+      <div>
+       <label for="f-age">
+        Age
+       </label>
+       <input id="f-age" name="age" placeholder="Age" type="number" required="" min="1" max="120"/>
+      </div>
+     </div>
+     <div class="form-section">
+      Home address
+     </div>
+     <label for="f-street">
+      House No. / Street
+     </label>
+     <input autocomplete="street-address" id="f-street" name="street" placeholder="House number and street" required=""/>
+     <div class="form-row">
+      <div>
+       <label for="f-barangay">
+        Barangay
+       </label>
+       <input id="f-barangay" name="barangay" placeholder="Barangay" type="text" required=""/>
+      </div>
+      <div>
+       <label for="f-city">
+        City / Municipality
+       </label>
+       <input id="f-city" name="city" placeholder="City or municipality" type="text" required="" autocomplete="address-level2"/>
+      </div>
+     </div>
+     <div class="form-row">
+      <div>
+       <label for="f-province">
+        Province
+       </label>
+       <input id="f-province" name="province" placeholder="Province" type="text" required="" autocomplete="address-level1"/>
+      </div>
+      <div>
+       <label for="f-zip">
+        ZIP Code (optional)
+       </label>
+       <input id="f-zip" name="zip" placeholder="ZIP code" type="text" inputmode="numeric" autocomplete="postal-code"/>
+      </div>
+     </div>
+     </section>
+     <section class="wizard-step hidden" data-step-title="Disability">
+      <h2 class="step-title">
+       Type of disability
+      </h2>
+      <p class="step-desc">
+       Choose every type that applies to you. Open each group to see the choices. This helps volunteers prepare the right support.
+      </p>
+      <details class="dis-group" open="">
+       <summary>
+        Mobility and physical
+        <small data-count="">
+        </small>
+       </summary>
+       <div class="dis-items">
+        <label>
+         <input name="disabilities" type="checkbox" value="Difficulty walking / wheelchair user"/>
+         Difficulty walking / wheelchair user
+        </label>
+        <label>
+         <input name="disabilities" type="checkbox" value="Limb loss or amputation"/>
+         Limb loss or amputation
+        </label>
+        <label>
+         <input name="disabilities" type="checkbox" value="Cerebral palsy"/>
+         Cerebral palsy
+        </label>
+        <label>
+         <input name="disabilities" type="checkbox" value="Spinal cord injury"/>
+         Spinal cord injury
+        </label>
+        <label>
+         <input name="disabilities" type="checkbox" value="Paralysis"/>
+         Paralysis
+        </label>
+        <label>
+         <input name="disabilities" type="checkbox" value="Muscular dystrophy"/>
+         Muscular dystrophy
+        </label>
+        <label>
+         <input name="disabilities" type="checkbox" value="Polio or post-polio"/>
+         Polio or post-polio
+        </label>
+        <label>
+         <input name="disabilities" type="checkbox" value="Arthritis or bone and joint condition"/>
+         Arthritis or bone and joint condition
+        </label>
+        <label>
+         <input name="disabilities" type="checkbox" value="Dwarfism / short stature"/>
+         Dwarfism / short stature
+        </label>
+        <label>
+         <input name="disabilities" type="checkbox" value="Limited use of hands or arms"/>
+         Limited use of hands or arms
+        </label>
+       </div>
+      </details>
+      <details class="dis-group">
+       <summary>
+        Visual
+        <small data-count="">
+        </small>
+       </summary>
+       <div class="dis-items">
+        <label>
+         <input name="disabilities" type="checkbox" value="Total blindness"/>
+         Total blindness
+        </label>
+        <label>
+         <input name="disabilities" type="checkbox" value="Low vision"/>
+         Low vision
+        </label>
+        <label>
+         <input name="disabilities" type="checkbox" value="Partial sight / loss of visual field"/>
+         Partial sight / loss of visual field
+        </label>
+        <label>
+         <input name="disabilities" type="checkbox" value="Color blindness"/>
+         Color blindness
+        </label>
+       </div>
+      </details>
+      <details class="dis-group">
+       <summary>
+        Hearing
+        <small data-count="">
+        </small>
+       </summary>
+       <div class="dis-items">
+        <label>
+         <input name="disabilities" type="checkbox" value="Deaf"/>
+         Deaf
+        </label>
+        <label>
+         <input name="disabilities" type="checkbox" value="Hard of hearing"/>
+         Hard of hearing
+        </label>
+        <label>
+         <input name="disabilities" type="checkbox" value="Deaf-blind"/>
+         Deaf-blind
+        </label>
+       </div>
+      </details>
+      <details class="dis-group">
+       <summary>
+        Speech and language
+        <small data-count="">
+        </small>
+       </summary>
+       <div class="dis-items">
+        <label>
+         <input name="disabilities" type="checkbox" value="Speech impairment / stuttering"/>
+         Speech impairment / stuttering
+        </label>
+        <label>
+         <input name="disabilities" type="checkbox" value="Language disorder / aphasia"/>
+         Language disorder / aphasia
+        </label>
+        <label>
+         <input name="disabilities" type="checkbox" value="Non-verbal (uses a communication device)"/>
+         Non-verbal (uses a communication device)
+        </label>
+       </div>
+      </details>
+      <details class="dis-group">
+       <summary>
+        Intellectual and developmental
+        <small data-count="">
+        </small>
+       </summary>
+       <div class="dis-items">
+        <label>
+         <input name="disabilities" type="checkbox" value="Intellectual disability"/>
+         Intellectual disability
+        </label>
+        <label>
+         <input name="disabilities" type="checkbox" value="Down syndrome"/>
+         Down syndrome
+        </label>
+        <label>
+         <input name="disabilities" type="checkbox" value="Autism spectrum disorder"/>
+         Autism spectrum disorder
+        </label>
+        <label>
+         <input name="disabilities" type="checkbox" value="ADHD"/>
+         ADHD
+        </label>
+        <label>
+         <input name="disabilities" type="checkbox" value="Global developmental delay"/>
+         Global developmental delay
+        </label>
+       </div>
+      </details>
+      <details class="dis-group">
+       <summary>
+        Learning
+        <small data-count="">
+        </small>
+       </summary>
+       <div class="dis-items">
+        <label>
+         <input name="disabilities" type="checkbox" value="Dyslexia"/>
+         Dyslexia
+        </label>
+        <label>
+         <input name="disabilities" type="checkbox" value="Dysgraphia"/>
+         Dysgraphia
+        </label>
+        <label>
+         <input name="disabilities" type="checkbox" value="Dyscalculia"/>
+         Dyscalculia
+        </label>
+        <label>
+         <input name="disabilities" type="checkbox" value="Other specific learning disability"/>
+         Other specific learning disability
+        </label>
+       </div>
+      </details>
+      <details class="dis-group">
+       <summary>
+        Psychosocial / mental health
+        <small data-count="">
+        </small>
+       </summary>
+       <div class="dis-items">
+        <label>
+         <input name="disabilities" type="checkbox" value="Depression"/>
+         Depression
+        </label>
+        <label>
+         <input name="disabilities" type="checkbox" value="Anxiety disorder"/>
+         Anxiety disorder
+        </label>
+        <label>
+         <input name="disabilities" type="checkbox" value="Bipolar disorder"/>
+         Bipolar disorder
+        </label>
+        <label>
+         <input name="disabilities" type="checkbox" value="Schizophrenia / psychosis"/>
+         Schizophrenia / psychosis
+        </label>
+        <label>
+         <input name="disabilities" type="checkbox" value="Post-traumatic stress disorder (PTSD)"/>
+         Post-traumatic stress disorder (PTSD)
+        </label>
+        <label>
+         <input name="disabilities" type="checkbox" value="Obsessive-compulsive disorder (OCD)"/>
+         Obsessive-compulsive disorder (OCD)
+        </label>
+        <label>
+         <input name="disabilities" type="checkbox" value="Other psychosocial disability"/>
+         Other psychosocial disability
+        </label>
+       </div>
+      </details>
+      <details class="dis-group">
+       <summary>
+        Neurological
+        <small data-count="">
+        </small>
+       </summary>
+       <div class="dis-items">
+        <label>
+         <input name="disabilities" type="checkbox" value="Epilepsy / seizure disorder"/>
+         Epilepsy / seizure disorder
+        </label>
+        <label>
+         <input name="disabilities" type="checkbox" value="Stroke effects"/>
+         Stroke effects
+        </label>
+        <label>
+         <input name="disabilities" type="checkbox" value="Traumatic brain injury"/>
+         Traumatic brain injury
+        </label>
+        <label>
+         <input name="disabilities" type="checkbox" value="Parkinson&#x27;s disease"/>
+         Parkinson&#x27;s disease
+        </label>
+        <label>
+         <input name="disabilities" type="checkbox" value="Multiple sclerosis"/>
+         Multiple sclerosis
+        </label>
+        <label>
+         <input name="disabilities" type="checkbox" value="Tourette syndrome"/>
+         Tourette syndrome
+        </label>
+       </div>
+      </details>
+      <details class="dis-group">
+       <summary>
+        Chronic illness and other conditions
+        <small data-count="">
+        </small>
+       </summary>
+       <div class="dis-items">
+        <label>
+         <input name="disabilities" type="checkbox" value="Chronic illness (heart, kidney, lung, liver)"/>
+         Chronic illness (heart, kidney, lung, liver)
+        </label>
+        <label>
+         <input name="disabilities" type="checkbox" value="Cancer"/>
+         Cancer
+        </label>
+        <label>
+         <input name="disabilities" type="checkbox" value="Diabetes-related complications"/>
+         Diabetes-related complications
+        </label>
+        <label>
+         <input name="disabilities" type="checkbox" value="Chronic pain / fibromyalgia / chronic fatigue"/>
+         Chronic pain / fibromyalgia / chronic fatigue
+        </label>
+        <label>
+         <input name="disabilities" type="checkbox" value="HIV-related condition"/>
+         HIV-related condition
+        </label>
+        <label>
+         <input name="disabilities" type="checkbox" value="Visible difference or disfigurement"/>
+         Visible difference or disfigurement
+        </label>
+       </div>
+      </details>
+      <details class="dis-group">
+       <summary>
+        Multiple and other
+        <small data-count="">
+        </small>
+       </summary>
+       <div class="dis-items">
+        <label>
+         <input name="disabilities" type="checkbox" value="Multiple disabilities"/>
+         Multiple disabilities
+        </label>
+        <label>
+         <input id="otherOption" name="disabilities" type="checkbox" value="Other (please specify)"/>
+         Other (please specify)
+        </label>
+       </div>
+      </details>
+      <div class="hidden" data-other-wrap="">
+       <label for="f-other">
+        Please write your type of disability
+       </label>
+       <input id="f-other" name="disabilityOtherText" placeholder="Type of disability"/>
+      </div>
+      <div class="dis-summary" id="disabilitySummary">
+       Nothing selected yet.
+      </div>
+     </section>
+     <section class="wizard-step hidden" data-step-title="Face check">
+      <h2 class="step-title">
+       Face check
+      </h2>
+      <p class="step-desc">
+       Take two live photos of your face so we know you are a real person. Use good light and keep your whole face inside the dotted oval.
+      </p>
+      <div class="challenge">
+       Photo 2 instruction: please <b data-face-challenge="">smile</b>.
+      </div>
+      <div class="photo-grid">
+      <div class="photo-capture" data-facing="user" data-field="selfie" data-live-hint="Look straight at the camera, then press Take photo." data-max="480" data-photo-capture="">
+       <label>
+        Face photo 1: look straight at the camera
+       </label>
+       <div class="photo-stage">
+        <video autoplay="" class="mirror hidden" muted="" playsinline=""></video>
+        <img alt="Face photo 1: look straight at the camera preview" class="hidden"/>
+        <div class="face-guide">
+        </div>
+        <div class="photo-placeholder">
+         <b>
+          📷
+         </b>
+         Camera is off.<br/>Press “Open camera”.
+        </div>
+       </div>
+       <div class="photo-actions">
+        <button class="mini-btn" data-photo-start="" type="button">
+         Open camera
+        </button>
+        <button class="mini-btn hidden" data-photo-snap="" type="button">
+         Take photo
+        </button>
+        <button class="mini-btn hidden" data-photo-retake="" type="button">
+         Retake
+        </button>
+        <label class="mini-btn photo-upload hidden" style="margin:0">
+         Upload instead
+         <input accept="image/*" capture="user" type="file"/>
+        </label>
+       </div>
+       <p aria-live="polite" class="photo-note">
+       </p>
+       <input name="selfie" type="hidden"/>
+      </div>
+      <div class="photo-capture" data-facing="user" data-field="selfie2" data-live-hint="Follow the instruction above, then press Take photo." data-max="480" data-photo-capture="">
+       <label>
+        Face photo 2: follow the instruction above
+       </label>
+       <div class="photo-stage">
+        <video autoplay="" class="mirror hidden" muted="" playsinline=""></video>
+        <img alt="Face photo 2: follow the instruction above preview" class="hidden"/>
+        <div class="face-guide">
+        </div>
+        <div class="photo-placeholder">
+         <b>
+          📷
+         </b>
+         Camera is off.<br/>Press “Open camera”.
+        </div>
+       </div>
+       <div class="photo-actions">
+        <button class="mini-btn" data-photo-start="" type="button">
+         Open camera
+        </button>
+        <button class="mini-btn hidden" data-photo-snap="" type="button">
+         Take photo
+        </button>
+        <button class="mini-btn hidden" data-photo-retake="" type="button">
+         Retake
+        </button>
+        <label class="mini-btn photo-upload hidden" style="margin:0">
+         Upload instead
+         <input accept="image/*" capture="user" type="file"/>
+        </label>
+       </div>
+       <p aria-live="polite" class="photo-note">
+       </p>
+       <input name="selfie2" type="hidden"/>
+      </div>
+      </div>
+     </section>
+     <section class="wizard-step hidden" data-step-title="ID verification">
+      <h2 class="step-title">
+       ID verification
+      </h2>
+      <p class="step-desc">
+       Choose the ID you will show, enter its number, and take a clear photo of the front of it. A PWD ID is best, but another valid ID is accepted.
+      </p>
+      <div class="form-row">
+       <div>
+        <label for="f-idType">
+         Type of ID
+        </label>
+        <select id="f-idType" name="idType" required="">
+         <option value="">
+          Select ID type
+         </option>
+         <option>
+          PWD ID
+         </option>
+         <option>
+          PhilSys National ID
+         </option>
+         <option>
+          Driver's License
+         </option>
+         <option>
+          Passport
+         </option>
+         <option>
+          UMID / SSS ID
+         </option>
+         <option>
+          Voter's ID
+         </option>
+         <option>
+          School ID
+         </option>
+         <option>
+          Other valid government ID
+         </option>
+        </select>
+       </div>
+       <div>
+        <label for="f-idNumber">
+         ID Number
+        </label>
+        <input id="f-idNumber" name="idNumber" placeholder="ID number" required=""/>
+       </div>
+      </div>
+      <div class="photo-grid single">
+      <div class="photo-capture" data-facing="environment" data-field="idPhoto" data-live-hint="Hold your ID flat inside the box, then press Take photo." data-max="720" data-photo-capture="">
+       <label>
+        ID photo (front)
+       </label>
+       <div class="photo-stage">
+        <video autoplay="" class="hidden" muted="" playsinline=""></video>
+        <img alt="ID photo (front) preview" class="hidden"/>
+        <div class="id-guide">
+        </div>
+        <div class="photo-placeholder">
+         <b>
+          📷
+         </b>
+         Camera is off.<br/>Press “Open camera”.
+        </div>
+       </div>
+       <div class="photo-actions">
+        <button class="mini-btn" data-photo-start="" type="button">
+         Open camera
+        </button>
+        <button class="mini-btn hidden" data-photo-snap="" type="button">
+         Take photo
+        </button>
+        <button class="mini-btn hidden" data-photo-retake="" type="button">
+         Retake
+        </button>
+        <label class="mini-btn photo-upload hidden" style="margin:0">
+         Upload instead
+         <input accept="image/*" capture="environment" type="file"/>
+        </label>
+       </div>
+       <p aria-live="polite" class="photo-note">
+       </p>
+       <input name="idPhoto" type="hidden"/>
+      </div>
+      </div>
+     </section>
+     <section class="wizard-step hidden" data-step-title="Account">
+      <h2 class="step-title">
+       Your login
+      </h2>
+      <p class="step-desc">
+       You will use these to sign in later.
+      </p>
+      <label for="f-email">
+       Email Address
+      </label>
+      <input autocomplete="email" id="f-email" name="email" placeholder="you@example.com" required="" type="email"/>
+      <div class="form-row">
+       <div>
+        <label for="f-password">
+         Create Password
+        </label>
+        <input autocomplete="new-password" id="f-password" name="password" placeholder="Create a password" required="" type="password"/>
+       </div>
+       <div>
+        <label for="f-confirm">
+         Confirm Password
+        </label>
+        <input autocomplete="new-password" id="f-confirm" name="confirmPassword" placeholder="Type it again" required="" type="password"/>
+       </div>
+      </div>
+      <p class="pw-rules">
+       At least 8 characters, with at least one letter and one number.
+      </p>
+      <label class="check-row">
+       <input name="consent" required="" type="checkbox"/>
+       <span>
+        I agree that FairChance may keep my details, face photos, and ID photo to verify my identity and to connect me with the right help.
+       </span>
+      </label>
+     </section>
+     <section class="wizard-step hidden" data-review="" data-step-title="Review">
+      <h2 class="step-title">
+       Review and submit
+      </h2>
+      <p class="step-desc">
+       Check everything below. Use the numbered steps above to go back and fix anything.
+      </p>
+      <div data-review-box="">
+      </div>
+      <label class="check-row">
+       <input name="confirmReview" required="" type="checkbox"/>
+       <span>
+        I confirm that everything above is correct and the photos are mine.
+       </span>
+      </label>
+     </section>
+     <div class="wizard-error hidden" role="alert">
+     </div>
+     <div class="wizard-nav">
+      <button class="btn secondary hidden" data-wizard-back="" type="button">
+       Back
+      </button>
+      <button class="btn" data-wizard-next="" type="button">
+       Next
+      </button>
+      <button class="btn hidden" data-wizard-submit="" type="submit">
+       Create PWD Account
+      </button>
+     </div>
+    </form>
+    <div class="success-panel hidden" id="successPanel">
+     <div class="tick">
+      ✓
+     </div>
+     <h2>
+      Account created, <span data-success-name=""></span>!
+     </h2>
+     <p>
+      Your face photos and ID were submitted for verification. Taking you to your dashboard in <b data-success-count="">5</b> seconds.
+     </p>
+     <a class="btn" data-success-link="" href="#">
+      Continue to my dashboard
+     </a>
+    </div>
+    <p class="back-text" data-hide-on-success="">
+     Already have an account?
+     <a href="login.html">
+      Sign in
+     </a>
+    </p>
+   </div>
+  </main>
+  <!-- Bootstrap 5 JavaScript Bundle CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <!-- FairChance JavaScript -->
+  <script src="script.js?v=4">
+  </script>
+ </body>
+</html>

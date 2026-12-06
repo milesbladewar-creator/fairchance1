@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+  <title>
+   Edit Profile | FairChance
+  </title>
+  <!-- Bootstrap 5 CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="UI.css?v=4" rel="stylesheet"/>
+ </head>
+ <body data-page="profile" data-protected="1">
+  <!-- FairChance Profile Page -->
+  <!-- UI SECTION LABELS -->
+   <!-- 1. Application Dashboard Layout -->
+  <div class="app-shell">
+   <!-- 2. Sidebar Navigation -->
+   <!-- Sidebar contains the main page links and account actions. -->
+   <aside class="sidebar">
+    <a class="brand" href="volunteerdashboard.html">
+     <span class="brand-mark">
+      F
+     </span>
+     <span>
+      Fair
+      <span class="brand-accent">
+       Chance
+      </span>
+     </span>
+    </a>
+    <div class="nav-group">
+     <div class="nav-title">
+      MAIN
+     </div>
+     <a class="side-link active" data-nav="" href="volunteerdashboard.html">
+      <span class="side-icon">
+       ⌂
+      </span>
+      <span>
+       Dashboard
+      </span>
+     </a>
+     <a class="side-link hidden" data-nav="" data-volunteer-only="" href="requests.html">
+      <span class="side-icon">
+       🙋
+      </span>
+      <span>
+       Help Requests
+      </span>
+     </a>
+     <a class="side-link" data-nav="" href="scholarship.html">
+      <span class="side-icon">
+       🎓
+      </span>
+      <span>
+       Scholarships
+      </span>
+     </a>
+     <a class="side-link hidden" data-nav="" data-pwd-only="" href="assistance.html">
+      <span class="side-icon">
+       🤝
+      </span>
+      <span>
+       Assistance
+      </span>
+     </a>
+     <a class="side-link" data-nav="" href="opportunities.html">
+      <span class="side-icon">
+       ✦
+      </span>
+      <span>
+       Opportunities
+      </span>
+     </a>
+     <a class="side-link" data-nav="" href="profile.html">
+      <span class="side-icon">
+       ●
+      </span>
+      <span>
+       My Profile
+      </span>
+     </a>
+    </div>
+    <div class="nav-group">
+     <div class="nav-title">
+      ACCOUNT
+     </div>
+     <a class="side-link" data-nav="" href="settings.html">
+      <span class="side-icon">
+       ⚙
+      </span>
+      <span>
+       Settings
+      </span>
+     </a>
+    </div>
+    <div class="sidebar-bottom">
+     <a class="side-link logout" data-logout="" href="#">
+      <span class="side-icon">
+       &rarrhk;
+      </span>
+      <span>
+       Log Out
+      </span>
+     </a>
+    </div>
+   </aside>
+   <!-- 3. Main Application Area -->
+   <!-- Main area contains the topbar, page content, cards, forms, and actions. -->
+   <section class="main">
+    <!-- UI: Top navigation bar -->
+    <header class="topbar">
+     <div class="search">
+      <span>
+       &telrec;
+      </span>
+      <input data-global-search="" placeholder="Search"/>
+     </div>
+     <div class="top-actions">
+      <button class="icon-btn" data-demo-action="Notifications will be connected later.">
+       ♧
+      </button>
+      <div class="avatar" data-user-name="">
+       Y
+      </div>
+     </div>
+    </header>
+    <!-- UI: Main page content -->
+    <main class="content">
+     <h1 class="page-title">
+      Edit Profile
+     </h1>
+     <p class="muted">
+      Keep your information updated so FairChance can better match you with opportunities.
+     </p>
+     <div class="dashboard-grid">
+      <!-- UI: Main information / activity panel -->
+     <section class="profile-card">
+       <div class="profile-head">
+        <div class="profile-photo" data-user-photo="">
+        </div>
+        <div>
+         <h2 data-user-name="">
+          Your Name
+         </h2>
+         <p>
+          Profile information is stored locally for now.
+         </p>
+        </div>
+       </div>
+       <!-- UI: Profile editing form -->
+    <form id="profileForm">
+        <div class="section-box">
+         <div class="section-title">
+          <h3>
+           Personal Info
+          </h3>
+          <button class="mini-btn" type="submit">
+           Save changes
+          </button>
+         </div>
+         <div class="info-grid">
+          <div>
+           <label for="field-fullName">
+            Full Name
+           </label>
+           <input data-user-value="fullName" id="field-fullName" name="fullName" required=""/>
+          </div>
+          <div>
+           <label for="field-email">
+            Email
+           </label>
+           <input data-user-value="email" id="field-email" name="email" required="" type="email"/>
+          </div>
+          <div>
+           <label for="field-phone">
+            Phone
+           </label>
+           <input data-user-value="phone" id="field-phone" name="phone" placeholder="Optional"/>
+          </div>
+         </div>
+        </div>
+        <div class="section-box">
+         <div class="section-title">
+          <h3>
+           Location
+          </h3>
+         </div>
+         <div class="edit-location">
+          <input data-user-value="location" id="locationQuick" name="location" placeholder="Enter your location"/>
+          <button class="btn" data-save-location="" type="button">
+           Save
+          </button>
+         </div>
+        </div>
+        <div class="section-box">
+         <div class="section-title">
+          <h3>
+           Bio
+          </h3>
+         </div>
+         <textarea data-user-value="bio" id="field-bio" name="bio" placeholder="Tell us a little about yourself..." rows="6"></textarea>
+        </div>
+        <button class="btn full" type="submit">
+         Save Profile Changes
+        </button>
+       </form>
+      </section>
+      <aside class="progress-card side-card">
+       <h3>
+        Complete your profile
+       </h3>
+       <div class="progress-ring">
+        <b>
+         40%
+        </b>
+       </div>
+       <div class="check-list">
+        <div class="check done">
+         <span class="mark">
+          &checkmark;
+         </span>
+         Setup account
+         <span class="pct">
+          10%
+         </span>
+        </div>
+        <div class="check done">
+         <span class="mark">
+          &checkmark;
+         </span>
+         Basic information
+         <span class="pct">
+          10%
+         </span>
+        </div>
+        <div class="check">
+         <span class="mark">
+          &times;
+         </span>
+         Location
+         <span class="pct">
+          +10%
+         </span>
+        </div>
+        <div class="check">
+         <span class="mark">
+          &times;
+         </span>
+         Biography
+         <span class="pct">
+          +15%
+         </span>
+        </div>
+        <div class="check">
+         <span class="mark">
+          &times;
+         </span>
+         Notifications
+         <span class="pct">
+          +10%
+         </span>
+        </div>
+       </div>
+      </aside>
+     </div>
+    </main>
+   </section>
+  </div>
+  <!-- Bootstrap 5 JavaScript Bundle CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+  <!-- 4. FairChance JavaScript -->
+  <script src="script.js?v=4">
+  </script>
+ </body>
+</html>
